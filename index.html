@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Card News</title>
+    <link rel="icon" href="./reset/favicon.ico">
+    <link rel="stylesheet" href="./reset/work_reset.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="../reset/jquery-ui.min.js"></script>
+    <script src=".reset/jquery.smoothwheel.js"></script>
+    <script src="./reset/script.js"></script>
+
+    <script>
+        $(function () {
+
+            var current = 0;
+            // 클릭하면 다음으로 이동합니다
+            $("#pager li").eq(1).click(function () {
+                if (current == 7) {
+                    current = 0;
+                } else {
+                    current += 1;
+                }
+                $("#slide_wrap").stop().animate({ top: -(40 * current) + 'vw' }, 300);
+                //console.log(current);
+            });
+
+            // 클릭하면 이전으로 이동합니다.
+            $("#pager li").eq(0).click(function () {
+                if (current == 0) {
+                    current = 7;
+                } else {
+                    current -= 1;
+                }
+                $("#slide_wrap").stop().animate({ top: -(40 * current) + 'vw' }, 300);
+                //console.log(current);
+            });
+
+            $("#btn").click(function() {
+                $(window).scrollTop(0);
+            });
+
+        })// end
+    </script>
+
+    <style>
+        #container {
+            background-color: #224114;
+        }
+
+        section {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #sec1>div {
+            width: 50vw;
+            height: 100%;
+            float: left;
+            position: relative;
+        }
+
+        #sec1 #slide {
+            width: 40vw;
+            height: 40vw;
+            margin: auto;
+            position: absolute;
+            top: -2vh;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            overflow: hidden;
+        }
+
+        #sec1 #slide_wrap {
+            width: 40vw;
+            height: 400vw;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #sec1 #slide li {
+            width: 40vw;
+            height: 40vw;
+        }
+
+        #sec1 #slide li img {
+            width: 100%;
+        }
+
+        #sec1 #pager {
+            width: 3vw;
+            height: 7vw;
+            margin: auto;
+            border-radius: 2vw;
+            border: 0.1vw solid #fff;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            overflow: hidden;
+        }
+
+        #sec1 #pager li {
+            width: 100%;
+            height: 3.5vw;
+            text-align: center;
+            font-size: 1.125vw;
+            line-height: 3.5vw;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #sec1 #pager li:hover {
+            background-color: #fff;
+            color: #1B2F55;
+        }
+
+        #sec1 #text {
+            width: fit-content;
+            height: fit-content;
+            margin: auto;
+            position: absolute;
+            top: -5vh;
+            bottom: 0;
+            left: 8vw;
+        }
+
+        #sec1 #text h1 {
+            font: 600 2.25vw/2.5 'Noto Sans KR';
+            color: #5DB7A8;
+        }
+
+        #sec1 #text p {
+            font: 400 1.25vw/1.75 'Noto Sans KR';
+        }
+
+        #sec2 {
+            width: 100%;
+            height: fit-content;
+        }
+
+        #sec2 img {
+            width: 100%;
+            margin-bottom: 10%;
+        }
+
+        #btn {
+            position: fixed;
+            bottom: 1.5vw;
+            right: 1.5vw;
+            width: 70px;
+            height: 70px;
+            background-color:transparent;
+            border-radius: 50%;
+            border:white 1px solid;
+            color:white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="container">
+        <!-- HEADER -->
+        <header>
+        </header>
+
+        <!-- TOP BUTTON -->
+        <div id="top_btn">
+            <div></div>
+            <div></div>
+        </div>
+
+        <!-- FRONT -->
+        <div id="front">
+            <div id="img"><img src="images/front.png" alt="cardnews"></div>
+            <div id="title">
+                <p>예비집사를 위한 고양이 가이드
+                    <span>디자인 참여자&nbsp; |&nbsp; <b>변민석</b>&nbsp;<b>오윤지</b>&nbsp<b>이윤희</b>&nbsp<b>이진희</b> </span>
+                </p>
+            </div>
+            <div id="click_arr">
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div id="contents">
+            <section id="sec1">
+                <div id="left">
+                    <div id="slide">
+                        <ul id="slide_wrap">
+                            <li><img src="images/slide_1.jpg" alt="cardnews"></li>
+                            <li><img src="images/slide_2.jpg" alt="cardnews"></li>
+                            <li><img src="images/slide_3.jpg" alt="cardnews"></li>
+                            <li><img src="images/slide_4.jpg" alt="cardnews"></li>
+                            <li><img src="images/slide_5.jpg" alt="cardnews"></li>
+                            <li><img src="images/slide_6.jpg" alt="cardnews"></li>
+                            <li><img src="images/slide_7.PNG" alt="cardnews"></li>
+                            <li><img src="images/slide_8.jpg" alt="cardnews"></li>
+                        </ul>
+                    </div>
+                    <ul id="pager">
+                        <li>&#9650;</li>
+                        <li>&#9660;</li>
+                    </ul>
+                </div>
+                <div id="right">
+                    <div id="text">
+                        <h1>예비집사를 위한 고양이 가이드</h1>
+                        <h4> 냥줍, 구조, 입양 등 다양한 사유로 고양이의 집사가 된 사람들을 위해 고양이에 대한 <br> 기본지식을 전달하는 카드뉴스를 제작했습니다.</br> <br> 본
+                            카드뉴스를 통해 예비 집사들의 시행착오를 줄이고 고양이들이 <br>집사와 행복하게 공존할 수 있길 바랍니다.</h4>
+                    </div>
+                </div>
+            </section>
+            <section id="sec2">
+                <img src="images/mockup1.jpg" alt="cardnews">
+            </section>
+        </div>
+
+    </div>
+
+    <button id="btn">top</button>
+</body>
+
+</html>
